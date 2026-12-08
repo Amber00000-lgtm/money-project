@@ -166,13 +166,73 @@ h1{letter-spacing:.06em;line-height:1.3}
 .steps span,.lv p,.aud p,.iss p,.fix ul{line-height:1.8}
 h2.t{letter-spacing:.08em}
 @media(max-width:860px){.facts{grid-template-columns:1fr}}
+:root{--err:#b91c1c}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--err:#ff8a8a}}
+:root[data-theme="dark"]{--err:#ff8a8a}
+#acct{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+nav a.login{border:2px solid var(--line);padding:2px 12px;font-weight:900}
+nav a.login:hover{background:var(--ink);color:var(--bg);text-decoration:none}
+.user{font-weight:900}
+.quota{background:var(--lime);color:#0a0a0a;border:2px solid var(--line);padding:0 10px;font-size:14px}
+.out{font:inherit;font-size:14px;background:transparent;color:var(--ink);border:2px solid var(--line);padding:2px 10px;cursor:pointer}
+.out:hover{background:var(--ink);color:var(--bg)}
+#auth{min-height:100svh;display:grid;grid-template-columns:1fr 1fr;background:var(--bg);color:var(--ink)}
+#auth[hidden]{display:none}
+.ap-l{background:#0a0a0a;color:#fff;padding:36px 48px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;position:relative;overflow:hidden}
+.ap-l .logo{color:#fff}
+.ap-l h2{font-size:clamp(34px,4.6vw,60px);font-weight:900;line-height:1.4;letter-spacing:.08em;margin:0 0 28px}
+.ap-l h2 span{background:var(--lime);color:#0a0a0a;padding:0 .2em}
+.ap-l ul{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.ap-l li{border-left:6px solid var(--lime);padding-left:12px}
+.ap-l small{color:#bdbdbd}
+.ap-r{padding:36px 48px;display:flex;flex-direction:column;justify-content:center;gap:20px;width:100%;max-width:600px;margin:0 auto}
+.back{font-weight:500}
+.acard{background:var(--card);border:2px solid var(--line);padding:28px;position:relative}
+.acard::before{content:"";position:absolute;right:-12px;top:-12px;width:36px;height:36px;background:var(--lime);z-index:-1}
+.tabs{display:flex;margin:0 0 22px;border:2px solid var(--line)}
+.tabs[hidden]{display:none}
+.tabs a{flex:1;text-align:center;padding:8px;font-weight:900;text-decoration:none}
+.tabs a.on{background:var(--lime);color:#0a0a0a}
+.acard h3{font-size:24px;font-weight:900;margin:0 0 4px}
+.acard .hint{margin:0 0 8px;color:var(--mute);font-size:14px}
+.fld{display:block;margin:14px 0}
+.fld>span{display:block;font-weight:500;font-size:14px;margin-bottom:4px}
+.fld input[type=text],.fld input[type=email],.fld input[type=password]{width:100%;font:inherit;padding:11px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.fld input[aria-invalid="true"]{border-color:var(--err)}
+.err{display:block;color:var(--err);font-style:normal;font-size:13px}
+.pw{position:relative}
+.pw input{padding-right:64px!important}
+.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);font:inherit;font-size:13px;background:transparent;color:var(--ink);border:0;padding:4px 8px;cursor:pointer;text-decoration:underline}
+.row{display:flex;justify-content:flex-end;font-size:14px;margin:6px 0 16px}
+.abtn{width:100%;font:inherit;font-weight:900;background:var(--ink);color:var(--bg);border:0;padding:13px;cursor:pointer}
+.abtn:hover{box-shadow:4px 4px 0 var(--lime);transform:translate(-2px,-2px)}
+.or{display:flex;align-items:center;gap:10px;margin:18px 0;color:var(--mute);font-size:13px}
+.or::before,.or::after{content:"";flex:1;height:2px;background:var(--line);opacity:.25}
+.sbtn{width:100%;font:inherit;font-weight:500;display:flex;gap:10px;align-items:center;justify-content:center;border:2px solid var(--line);background:transparent;color:var(--ink);padding:11px;cursor:pointer;margin-bottom:10px}
+.sbtn:hover{background:var(--lime);color:#0a0a0a}
+.sbtn b{width:22px;height:22px;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-size:13px}
+.gift{background:var(--lime);color:#0a0a0a;padding:10px 12px;margin:10px 0 4px;font-size:14px;border:2px solid #0a0a0a}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:14px 0 4px}
+.chk input{margin-top:6px}
+.msg{font-size:14px;margin:12px 0 0;font-weight:500}
+.alt{font-size:14px;margin:16px 0 0;text-align:center}
+@media(max-width:860px){#auth{grid-template-columns:1fr}.ap-l{padding:24px 20px;gap:12px}.ap-l ul,.ap-l small{display:none}.ap-l h2{margin-bottom:0;font-size:32px}.ap-r{padding:24px 20px 48px}}
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.65);display:grid;place-items:center;z-index:200;padding:20px}
+.mo[hidden]{display:none}
+.md{background:var(--card);color:var(--ink);border:2px solid var(--line);padding:30px 28px 26px;max-width:440px;width:100%;position:relative;box-shadow:8px 8px 0 var(--lime)}
+.md h3{margin:0 0 8px;font-size:24px;font-weight:900;line-height:1.5}
+.md p{margin:0}
+.mb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.abtn.lm{background:var(--lime);color:#0a0a0a;outline:2px solid #0a0a0a;outline-offset:-2px}
+.mx{position:absolute;right:8px;top:4px;font-size:28px;line-height:1;background:transparent;border:0;color:var(--ink);cursor:pointer;padding:4px 8px}
+@media(max-width:420px){.mb{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="wrap" id="top">
 <header>
   <a class="logo" href="#top"><i></i>圖盾 PicShield</a>
-  <nav aria-label="主選單"><a href="#about">關於我們</a><a href="#how">檢測流程</a><a href="#levels">風險燈號</a><a href="#who">適用對象</a><a href="#lawyer">律師媒合</a><a class="cta" href="#demo">現在試看看</a></nav>
+  <nav aria-label="主選單"><a href="#about">關於我們</a><a href="#how">檢測流程</a><a href="#levels">風險燈號</a><a href="#who">適用對象</a><a href="#lawyer">律師媒合</a><a class="cta" href="#demo">現在試看看</a><span id="acct"></span></nav>
 </header>
 
 <main>
@@ -299,6 +359,10 @@ var TIP={
 "人臉":"人臉重合：不要寫真人姓名或「長得像某某」，改用年齡層、氣質等泛稱描述。"};
 function lv(p){return p<15?"g":p<40?"y":"r"}
 function fix(l,hot){
+ if(l==="r"&&hot[0]&&hot[0].ip)return{
+  tips:["刪除角色名稱、作品名稱與「官方風格」等指名詞，不要要求 AI 畫出現有角色。","改用原創角色描述：年齡層、服裝、個性與專屬配色，不借用知名角色的造型特徵。","加入負向描述：negative prompt: copyrighted character, anime character, official art, logo, trademark。","改完 Prompt 重新生成，再檢測一次。"],
+  pr:"an original character of my own design, unique outfit and color palette, flat illustration, no existing characters, no logos, no text",
+  swap:["不要把此圖用於廣告、商品或品牌識別，改用自有的原創素材","需要使用該作品的角色時，向權利人或其授權代理洽談授權，並保存授權文件","改用有商用授權的圖庫素材","已有爭議或把握不足時，轉給著作權律師諮詢（見下方律師媒合）"]};
  if(l==="g")return{tips:[],pr:"",swap:["保存這份檢測報告、生成提示詞與時間戳，作為已盡查證的紀錄","若用於品牌標誌，仍建議先查詢商標檢索系統"]};
  var seen={},tips=[];
  hot.forEach(function(h){if(!seen[h.f]){seen[h.f]=1;tips.push(TIP[h.f])}});
@@ -318,7 +382,7 @@ function gen(sim,h){
  return a;
 }
 var V={g:"綠燈・可商用",y:"黃燈・建議局部改作",r:"紅燈・高度侵權風險"};
-var res=document.getElementById("result"),drop=document.getElementById("drop"),file=document.getElementById("file"),timer;
+var res=document.getElementById("result"),drop=document.getElementById("drop"),file=document.getElementById("file"),timer,run=0;
 
 function loader(a){
  return '<div class="load"><div class="ls '+(a==1?"act":"done")+'"><span>'+ICO.ex+'</span><div><b>② 特徵萃取'+(a==2?"　完成":"")+'</b><small>拆解輪廓、構圖、色彩分布與人臉特徵點</small></div></div>'
@@ -346,10 +410,76 @@ function render(src,name,sim,hot){
   try{navigator.clipboard.writeText(t).then(function(){cp.textContent="已複製"},function(){cp.textContent="無法自動複製，請手動選取上方文字"})}catch(e){cp.textContent="無法自動複製，請手動選取上方文字"}
  });
 }
-function show(src,name,sim,hot){
+function show(src,name,sim,hot,jobFn){
  clearTimeout(timer);
+ var P=window.__ps;
+ if(P&&P.user){
+  if(P.quota<=0){res.innerHTML='<p class="verdict">免費檢測次數已用完</p>';if(P.openUp)P.openUp();return}
+  P.quota--;P.paint();
+ }
  res.innerHTML=loader(1);
- timer=setTimeout(function(){res.innerHTML=loader(2);timer=setTimeout(function(){render(src,name,sim,hot)},1500)},1300);
+ var tok=++run,job=jobFn?jobFn():null;
+ timer=setTimeout(function(){res.innerHTML=loader(2);timer=setTimeout(function(){
+  if(!job){render(src,name,sim,hot);return}
+  job.then(function(o){if(tok===run)render(src,name,o.sim,o.hot)});
+ },1500)},1300);
+}
+var IPN={disney:"迪士尼",kimetsu:"鬼滅之刃",jujutsu:"咒術迴戰"};
+var PROMPT='你是圖像檢測示範的輔助判斷器。請判斷這張圖片是否出現下列任何一項智慧財產：1) disney：迪士尼（含皮克斯）的角色、標誌或城堡圖樣，例如米奇、米妮、唐老鴨、冰雪奇緣或玩具總動員的角色，以及 Disney 標誌；2) kimetsu：《鬼滅之刃》的角色或畫面；3) jujutsu：《咒術迴戰》的角色或畫面。只判斷虛構角色與標誌，不要辨識或說出任何真人的身份。若同時出現多個，選最顯著的一個；都沒有就回答 none。只回傳 JSON，不要其他文字：{"ip":"disney 或 kimetsu 或 jujutsu 或 none","kind":"character 或 logo","detail":"角色或元素的中文名稱，不確定就留空","box":[x,y,w,h]}。box 是最顯著相符區域在圖片中的位置，皆為 0 到 100 的百分比，x、y 為左上角。';
+function byName(n){
+ if(/disney|迪士尼|mickey|米奇|minnie|米妮|frozen|冰雪|pixar|皮克斯/i.test(n))return{ip:"disney"};
+ if(/kimetsu|demon.?slayer|鬼滅|鬼灭|炭治郎|tanjiro|禰豆子|nezuko/i.test(n))return{ip:"kimetsu"};
+ if(/jujutsu|咒術|咒术|jjk|五條|gojo|虎杖|itadori/i.test(n))return{ip:"jujutsu"};
+ return{ip:"none"};
+}
+function pct(v,lo,hi){v=+v;return isFinite(v)?Math.min(hi,Math.max(lo,v)):null}
+function build(r,h){
+ var ip=r&&IPN[r.ip]?r.ip:null,g=3+h%9;
+ if(!ip)return{sim:g,hot:[]};
+ var nm=IPN[ip],det=r.detail?String(r.detail).slice(0,30):"";
+ var b=r.box&&r.box.length===4?[pct(r.box[0],0,90),pct(r.box[1],0,90),pct(r.box[2],10,100),pct(r.box[3],10,100)]:null;
+ if(!b||b.some(function(v){return v===null}))b=[12,10,76,76];
+ b[2]=Math.min(b[2],100-b[0]);b[3]=Math.min(b[3],100-b[1]);
+ var logo=r.kind==="logo",who=det?"「"+E(det)+"」":nm+"的元素";
+ return{sim:96,hot:[
+  {ip:1,x:b[0],y:b[1],w:b[2],h:b[3],f:"輪廓",k:logo?"商標圖樣":"設計圖樣",s:nm+(logo?"註冊商標圖樣":"官方角色圖像")+"（示範）",p:96,
+   n:logo?"辨識到"+who+"，與已註冊的商標圖樣重合。商業使用可能使消費者誤認品牌來源或合作關係。":"辨識到"+who+"，造型輪廓與官方角色設定高度重合，屬於受著作權保護的表達。"},
+  {ip:1,x:b[0]+b[2]*.25,y:b[1]+b[3]*.25,w:b[2]*.5,h:b[3]*.5,f:"色彩",k:"設計圖樣",s:nm+"官方宣傳圖（示範）",p:88,n:"配色分布與官方宣傳圖幾乎一致。"}]};
+}
+function shrink(src){
+ return new Promise(function(ok,no){
+  var im=new Image();
+  im.onload=function(){
+   var k=Math.min(1,1024/Math.max(im.width,im.height)),c=document.createElement("canvas"),x;
+   c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));
+   x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+   c.toBlob(function(b){b?ok(b):no()},"image/jpeg",.85);
+  };
+  im.onerror=no;im.src=src;
+ });
+}
+function ask(src){
+ if(!window.claude||!window.claude.use)return Promise.reject(0);
+ return window.claude.use("sample").then(function(sample){
+  if(!sample)throw 0;
+  return Promise.resolve(sample.limits?sample.limits():null).then(function(lim){
+   if(!lim||!lim.images)throw 0;
+   return shrink(src).then(function(blob){
+    return sample(PROMPT,{images:[blob],modelTier:"quick"}).then(function(o){
+     var m=String(o.text).match(/\{[\s\S]*\}/);if(!m)throw 0;return JSON.parse(m[0]);
+    });
+   });
+  });
+ });
+}
+function recognize(f,src,h){
+ var fb=function(){return build(byName(f.name),h)};
+ var work=ask(src).then(function(r){
+  if(!r||!IPN[r.ip]){var n=byName(f.name);if(n.ip!=="none")r=n}
+  return build(r,h);
+ }).catch(fb);
+ var cap=new Promise(function(ok){setTimeout(function(){ok(fb())},30000)});
+ return Promise.race([work,cap]);
 }
 function svgThumb(i){
  var c=["#dcff55","#f5a623","#4a90d9"][i];
@@ -363,7 +493,7 @@ function handle(f){
  var r=new FileReader();
  r.onload=function(){
   var h=0,k=f.name+f.size;for(var i=0;i<k.length;i++){h=(h*31+k.charCodeAt(i))%997}
-  var sim=3+h%66;show(r.result,f.name,sim,gen(sim,h));
+  show(r.result,f.name,3+h%9,[],function(){return recognize(f,r.result,h)});
  };
  r.readAsDataURL(f);
 }
@@ -375,6 +505,144 @@ document.getElementById("lf").addEventListener("submit",function(ev){
  ev.preventDefault();
  document.getElementById("ok").textContent="已收到預約，我們會寄信給 "+document.getElementById("em").value+"。（示範，未實際送出）";
 });
+})();
+</script>
+<div id="upg" class="mo" hidden>
+  <div class="md" role="dialog" aria-modal="true" aria-labelledby="upg-t">
+    <button type="button" class="mx" id="upg-x" aria-label="關閉">×</button>
+    <h3 id="upg-t">你的免費使用次數已經歸零了</h3>
+    <p>要訂閱升級，還是媒合律師呢？</p>
+    <div class="mb"><button type="button" class="abtn" id="upg-sub">訂閱升級</button><button type="button" class="abtn lm" id="upg-law">媒合律師</button></div>
+    <p class="msg" id="upg-m" role="status"></p>
+  </div>
+</div>
+<div id="auth" hidden>
+  <aside class="ap-l">
+    <a class="logo" href="#about"><i></i>圖盾 PicShield</a>
+    <div>
+      <h2>創作無界，<br><span>商用有據。</span></h2>
+      <ul>
+        <li>創作前先檢測，比對商標與圖像資料庫</li>
+        <li>紅黃綠燈風險分級，告訴你下一步</li>
+        <li>爭議發生後，媒合著作權律師</li>
+      </ul>
+    </div>
+    <small>115-1 傳播科技應用趨勢｜介面示範，不會驗證或保存任何帳號資料。</small>
+  </aside>
+  <div class="ap-r">
+    <a class="back" href="#about">← 回到首頁</a>
+    <div class="acard">
+      <div class="tabs" id="tabs"><a id="t-login" href="#login">登入</a><a id="t-signup" href="#signup">註冊</a></div>
+
+      <form id="f-login" novalidate>
+        <h3>歡迎回來</h3><p class="hint">登入後使用你的免費檢測額度。</p>
+        <label class="fld"><span>Email</span><input type="email" id="l-em" autocomplete="email" placeholder="you@example.com"><em class="err" id="l-em-e" aria-live="polite"></em></label>
+        <label class="fld"><span>密碼</span><div class="pw"><input type="password" id="l-pw" autocomplete="current-password"><button type="button" data-t="l-pw">顯示</button></div><em class="err" id="l-pw-e" aria-live="polite"></em></label>
+        <div class="row"><a href="#forgot">忘記密碼？</a></div>
+        <button class="abtn" type="submit">登入</button>
+        <p class="alt">還沒有帳號？<a href="#signup">免費註冊</a></p>
+      </form>
+
+      <form id="f-signup" novalidate hidden>
+        <h3>建立帳號</h3>
+        <div class="gift">新會員免費檢測 1 次，不需綁定信用卡。</div>
+        <label class="fld"><span>暱稱</span><input type="text" id="s-nm" autocomplete="nickname"><em class="err" id="s-nm-e" aria-live="polite"></em></label>
+        <label class="fld"><span>Email</span><input type="email" id="s-em" autocomplete="email" placeholder="you@example.com"><em class="err" id="s-em-e" aria-live="polite"></em></label>
+        <label class="fld"><span>密碼（至少 8 個字元）</span><div class="pw"><input type="password" id="s-pw" autocomplete="new-password"><button type="button" data-t="s-pw">顯示</button></div><em class="err" id="s-pw-e" aria-live="polite"></em></label>
+        <label class="chk"><input type="checkbox" id="s-ag"><span>我同意服務條款與隱私權政策</span></label>
+        <em class="err" id="s-ag-e" aria-live="polite"></em>
+        <button class="abtn" type="submit" style="margin-top:12px">免費註冊</button>
+        <p class="alt">已經有帳號？<a href="#login">登入</a></p>
+      </form>
+
+      <form id="f-forgot" novalidate hidden>
+        <h3>忘記密碼</h3><p class="hint">輸入註冊時的 Email，我們會寄出重設連結。</p>
+        <label class="fld"><span>Email</span><input type="email" id="r-em" autocomplete="email" placeholder="you@example.com"><em class="err" id="r-em-e" aria-live="polite"></em></label>
+        <button class="abtn" type="submit">寄出重設連結</button>
+        <p class="alt"><a href="#login">← 回到登入</a></p>
+      </form>
+
+      <div id="soc">
+        <div class="or">或</div>
+        <button class="sbtn" type="button" data-p="Google"><b>G</b>使用 Google 帳號繼續</button>
+        <button class="sbtn" type="button" data-p="LINE"><b>L</b>使用 LINE 帳號繼續</button>
+      </div>
+      <p class="msg" id="msg" role="status"></p>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+var E=function(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})};
+var $=function(i){return document.getElementById(i)};
+var wrap=document.querySelector(".wrap"),auth=$("auth"),acct=$("acct"),msg=$("msg"),FREE=1;
+var S=window.__ps={user:null,quota:0,paint:paint};
+function paint(){
+ acct.innerHTML=S.user?'<span class="user">嗨，'+E(S.user.name)+'</span><span class="quota">剩餘免費檢測 <b>'+S.quota+'</b> 次</span><button type="button" class="out">登出</button>':'<a class="login" href="#login">登入</a>';
+}
+acct.addEventListener("click",function(e){if(e.target.classList.contains("out")){S.user=null;S.quota=0;paint()}});
+paint();
+
+var EM=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function bad(id,t){$(id).setAttribute("aria-invalid","true");$(id+"-e").textContent=t;return false}
+function good(id){$(id).removeAttribute("aria-invalid");$(id+"-e").textContent="";return true}
+function chkEm(id){var v=$(id).value.trim();return EM.test(v)?good(id):bad(id,v?"Email 格式不正確":"請輸入 Email")}
+function chkPw(id){var v=$(id).value;return v.length>=8?good(id):bad(id,v?"密碼至少 8 個字元":"請輸入密碼")}
+function chkNm(id){return $(id).value.trim()?good(id):bad(id,"請輸入暱稱")}
+function done(name){S.user={name:name};S.quota=FREE;paint();location.hash="#demo"}
+
+$("f-login").addEventListener("submit",function(e){e.preventDefault();var a=chkEm("l-em"),b=chkPw("l-pw");if(a&&b)done($("l-em").value.trim().split("@")[0])});
+$("f-signup").addEventListener("submit",function(e){
+ e.preventDefault();
+ var a=chkNm("s-nm"),b=chkEm("s-em"),c=chkPw("s-pw"),d=$("s-ag").checked;
+ $("s-ag-e").textContent=d?"":"請先同意服務條款";
+ if(a&&b&&c&&d)done($("s-nm").value.trim());
+});
+$("f-forgot").addEventListener("submit",function(e){e.preventDefault();if(chkEm("r-em"))msg.textContent="已寄出重設密碼連結到 "+$("r-em").value.trim()+"。（示範，未實際寄出）"});
+document.querySelectorAll(".sbtn").forEach(function(b){b.addEventListener("click",function(){done(b.dataset.p+" 使用者")})});
+document.querySelectorAll(".pw button").forEach(function(b){b.addEventListener("click",function(){
+ var i=$(b.dataset.t),show=i.type==="password";i.type=show?"text":"password";b.textContent=show?"隱藏":"顯示";
+})});
+
+var MODES={"#login":"login","#signup":"signup","#forgot":"forgot"};
+function setMode(m){
+ ["login","signup","forgot"].forEach(function(k){$("f-"+k).hidden=k!==m});
+ $("tabs").hidden=m==="forgot";$("soc").hidden=m==="forgot";
+ $("t-login").classList.toggle("on",m==="login");$("t-signup").classList.toggle("on",m==="signup");
+ msg.textContent="";
+ auth.querySelectorAll(".err").forEach(function(n){n.textContent=""});
+ auth.querySelectorAll("input").forEach(function(n){n.removeAttribute("aria-invalid")});
+ var i=$("f-"+m).querySelector("input");setTimeout(function(){if(i)i.focus()},0);
+}
+function route(){
+ var m=MODES[location.hash];
+ if(m){wrap.hidden=true;auth.hidden=false;setMode(m);window.scrollTo(0,0);return}
+ var was=!auth.hidden;
+ wrap.hidden=false;auth.hidden=true;
+ if(was){var t=null;try{t=location.hash&&document.querySelector(location.hash)}catch(e){}
+  if(t)t.scrollIntoView();else window.scrollTo(0,0)}
+}
+window.addEventListener("hashchange",route);
+var up=$("upg"),upMsg=$("upg-m"),lastFocus=null;
+function openUp(){lastFocus=document.activeElement;upMsg.textContent="";up.hidden=false;$("upg-sub").focus()}
+function closeUp(back){up.hidden=true;if(back&&lastFocus&&lastFocus.focus)lastFocus.focus()}
+S.openUp=openUp;
+$("upg-x").addEventListener("click",function(){closeUp(true)});
+up.addEventListener("click",function(e){if(e.target===up)closeUp(true)});
+$("upg-sub").addEventListener("click",function(){upMsg.textContent="訂閱方案頁面尚未開放。（示範）"});
+$("upg-law").addEventListener("click",function(){
+ closeUp(false);
+ if(location.hash==="#lawyer")$("lawyer").scrollIntoView();else location.hash="#lawyer";
+});
+document.addEventListener("keydown",function(e){
+ if(up.hidden)return;
+ if(e.key==="Escape"){closeUp(true);return}
+ if(e.key==="Tab"){
+  var f=[$("upg-x"),$("upg-sub"),$("upg-law")],i=f.indexOf(document.activeElement);
+  e.preventDefault();f[(i+(e.shiftKey?f.length-1:1))%f.length].focus();
+ }
+});
+route();
 })();
 </script>
 </body>
