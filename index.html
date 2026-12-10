@@ -281,6 +281,52 @@ nav a.login:hover{background:var(--ink);color:var(--bg);text-decoration:none}
 .arow .abtn{width:auto;padding:11px 20px}
 @media(max-width:860px){#app{grid-template-columns:1fr;grid-template-rows:auto 1fr}.as{flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px 16px;gap:10px}.alist,.aq2,.afoot span{display:none}.afoot{display:block}.msgs,.ah,.ain{padding-left:14px;padding-right:14px}.arow{flex-wrap:wrap}.arow textarea{flex-basis:100%;order:3}}
 .pbox .pr{font-family:inherit;font-size:14px;line-height:1.9;white-space:pre-wrap}
+.md{max-height:92svh;overflow:auto}
+.slots{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0 12px}
+.slots button{font:inherit;font-size:14px;padding:8px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.slots button[aria-checked="true"]{background:var(--lime);color:#0a0a0a;font-weight:900}
+.bub.multi{border:0;background:transparent;padding:0;display:grid;gap:12px;max-width:min(760px,96%)}
+.rb{border:2px solid var(--line);background:var(--card);padding:14px 16px}
+.rb h4{margin:0 0 10px;font-size:16px;font-weight:900;background:var(--lime);color:#0a0a0a;display:inline-block;padding:0 10px}
+.rb h5{margin:14px 0 2px;font-size:14px;font-weight:900}
+.rb p,.rb ul{margin:0;font-size:14px;line-height:1.85}.rb ul{padding-left:18px}
+.rb .pr{margin-top:0}
+.nbtns{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.nbtns .abtn{width:auto;padding:10px 16px}
+.ask{font-weight:900;font-size:14px}
+.gl{margin:6px 0 10px;padding-left:20px}
+.bub ul{margin:4px 0 0;padding-left:18px}
+.prev{display:flex;gap:10px;align-items:center;border:2px solid var(--line);padding:6px;font-size:13px;background:var(--card)}
+.prev[hidden]{display:none}
+.prev img{width:40px;height:40px;object-fit:cover}
+.prev span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.clip{padding:8px 10px!important;display:grid;place-items:center}
+.fld textarea{width:100%;font:inherit;padding:11px;border:2px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.stp{display:flex;gap:6px;list-style:none;padding:0;margin:0 0 12px;font-size:13px}
+.stp[hidden]{display:none}
+.stp li{flex:1;text-align:center;border-bottom:3px solid var(--line);opacity:.35;padding-bottom:4px}
+.stp li.on{opacity:1;font-weight:900}
+.calh{display:flex;justify-content:space-between;align-items:center;margin:8px 0}
+.calh button{font:inherit;border:2px solid var(--line);background:transparent;color:var(--ink);padding:2px 14px;cursor:pointer}
+.calh button:disabled{opacity:.3;cursor:not-allowed}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin-bottom:4px}
+.cal .wh{font-size:13px;font-weight:900}.cal .wh.we{color:var(--mute)}
+.day{font:inherit;padding:8px 0;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.day:hover:not(:disabled){background:var(--lime);color:#0a0a0a}
+.day.on{background:var(--lime);color:#0a0a0a;font-weight:900}
+.day:disabled{opacity:.3;cursor:not-allowed;border-style:dashed}
+.slots.t3{grid-template-columns:repeat(3,1fr)}
+#lwm .md{max-width:780px;padding:34px 38px 30px}
+#lwm .slots.t3{grid-template-columns:repeat(6,1fr)}
+#lwm .day{padding:12px 0}
+#lwm .cal{gap:6px}
+#lwm-f{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+#lwm-f>.sumline,#lwm-f>label:nth-of-type(n+3),#lwm-f>.mb,#lwm-f>.msg{grid-column:1/-1}
+@media(max-width:700px){#lwm .slots.t3{grid-template-columns:repeat(3,1fr)}#lwm-f{grid-template-columns:1fr}#lwm .md{padding:30px 20px 24px}}
+@media(max-width:420px){#lwm .slots.t3{grid-template-columns:repeat(2,1fr)}}
+.slots button:hover{background:var(--lime);color:#0a0a0a}
+.sumline{background:var(--lime);color:#0a0a0a;padding:6px 10px;font-weight:900;font-size:14px;margin:0 0 8px}
+@media(max-width:420px){.slots.t3{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -583,15 +629,38 @@ window.__det={recognize:recognize,ICO:ICO,fix:fix,lv:lv,V:V,FEAT:FEAT};
 <div id="lwm" class="mo" hidden>
   <div class="md" role="dialog" aria-modal="true" aria-labelledby="lwm-t">
     <button type="button" class="mx" id="lwm-x" aria-label="關閉">×</button>
-    <h3 id="lwm-t">預約律師諮詢</h3>
-    <p>留下聯絡方式，合作的智財事務所會與你聯繫。</p>
-    <form id="lwm-f" novalidate>
-      <label class="fld"><span>稱呼</span><input type="text" id="lw-n" autocomplete="name"></label>
+    <h3 id="lwm-t">預約真人律師諮詢</h3>
+    <p id="lw-p"></p>
+    <ol class="stp" id="lw-st"><li>選日期</li><li>選時段</li><li>填資料</li></ol>
+
+    <div id="lw-1">
+      <div class="calh"><button type="button" id="lw-prev" aria-label="上個月">‹</button><b id="lw-mt"></b><button type="button" id="lw-next" aria-label="下個月">›</button></div>
+      <div class="cal"><span class="wh we">日</span><span class="wh">一</span><span class="wh">二</span><span class="wh">三</span><span class="wh">四</span><span class="wh">五</span><span class="wh we">六</span></div>
+      <div class="cal" id="lw-cal"></div>
+      <p class="msg">僅開放週一至週五，週六、週日無法選擇。</p>
+    </div>
+
+    <div id="lw-2" hidden>
+      <p class="sumline" id="lw-d2"></p>
+      <div class="slots t3" id="lw-s"></div>
+      <button type="button" class="abtn" data-back="1">返回選日期</button>
+    </div>
+
+    <form id="lwm-f" novalidate hidden>
+      <p class="sumline" id="lw-sum"></p>
+      <label class="fld"><span>姓名</span><input type="text" id="lw-n" autocomplete="name"></label>
       <label class="fld"><span>Email</span><input type="email" id="lw-e" autocomplete="email"></label>
-      <label class="fld"><span>諮詢類型</span><select id="lw-t"><option>著作權疑慮</option><option>商標近似疑慮</option><option>肖像權疑慮</option></select></label>
-      <button class="abtn" type="submit">預約律師諮詢</button>
+      <label class="fld"><span>問題類型</span><select id="lw-t"><option>著作權疑慮</option><option>商標近似疑慮</option><option>肖像權疑慮</option><option>其他</option></select></label>
+      <label class="fld"><span>問題描述</span><textarea id="lw-q" rows="4" placeholder="請簡述你的情況，例如圖片用途、擔心的問題…"></textarea></label>
+      <div class="mb"><button type="button" class="abtn" data-back="2">返回</button><button class="abtn lm" type="submit">送出預約</button></div>
       <p class="msg" id="lw-m" role="status"></p>
     </form>
+
+    <div id="lw-4" hidden>
+      <p class="sumline" id="lw-ok1"></p>
+      <p id="lw-ok2"></p>
+      <button type="button" class="abtn lm" id="lw-done" style="margin-top:14px">完成</button>
+    </div>
   </div>
 </div>
 <div id="app" hidden>
@@ -612,10 +681,11 @@ window.__det={recognize:recognize,ICO:ICO,fix:fix,lv:lv,V:V,FEAT:FEAT};
     <div class="msgs" id="msgs" aria-live="polite"></div>
     <div class="ain">
       <small>AI 回覆僅供初步參考，不構成法律意見。</small>
+      <div class="prev" id="a-prev" hidden></div>
       <div class="arow">
         <input type="file" id="a-file" accept="image/*" hidden>
-        <button type="button" class="out" id="a-clip">上傳圖片檢測</button>
-        <textarea id="a-in" rows="1" placeholder="描述你的 AI 圖片用途或擔心的問題…" aria-label="輸入訊息"></textarea>
+        <button type="button" class="out clip" id="a-clip" aria-label="附加 AI 生成的圖片" title="附加圖片"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M21 11l-9 9a5 5 0 01-7-7l9-9a3.5 3.5 0 015 5l-9 9a2 2 0 01-3-3l8-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <textarea id="a-in" rows="1" placeholder="請盡量詳細提供案件描述（用途、擔心的問題、使用的 AI 工具）…" aria-label="輸入訊息"></textarea>
         <button type="button" class="abtn" id="a-send">送出</button>
       </div>
     </div>
@@ -798,12 +868,11 @@ S.appPaint=function(){
  $("a-up").hidden=S.tier==="pro";$("a-list").hidden=RANK[S.tier]<2;
 };
 function newConv(){
- cur={t:"新對話",html:"",hist:[],turns:0};
+ cur={t:"新對話",html:"",hist:[],turns:0,ups:0};
  if(RANK[S.tier]>=2)convs.unshift(cur);else convs=[cur];
  msgs.innerHTML="";
  var free=S.tier==="free";
- addMsg("ai","<p>你好，我是圖盾的 AI 著作權諮詢助理。</p><p>"+(free?"免費版可以用下方「上傳圖片檢測」做 1 次檢測；升級輕量級即可和我對話。":"你可以描述想怎麼使用 AI 生成的圖片，我會說明可能涉及的風險，並給你調整圖片的 Prompt。也可以直接上傳圖片檢測，每次扣 1 次檢測次數。")+"</p>"
-  );
+ addMsg("ai","<p><b>你好，我是圖盾的 AI 著作權諮詢助理。</b></p><p>你可以上傳 AI 生成的圖片，我會說明可能涉及的法律風險，並給你調整圖片的 Prompt。每次上傳照片扣 1 次檢測次數，AI智能對話諮詢不在此限。</p><p>請盡量詳細提供案件描述，我將根據內容提供案例分析、相關法律條文提供、相關判例提供、判例關聯性分析、法律依據與參考價值以及上述綜合建議。</p><p><b>使用流程：</b></p><ul><li>提供圖片與案件描述</li><li>AI分析案情</li><li>法條、判例提供</li><li>綜合建議</li></ul>");
  save();renderList();
 }
 S.newConv=newConv;
@@ -814,83 +883,186 @@ var R={
  face:{reply:"臉孔像真人時，要留意肖像權。把像某位真人的圖片用在廣告或商品上，可能讓人誤以為對方代言或授權，風險比一般插圖高。判斷重點是能不能被辨識為特定的人，以及用途是否為商業。",prompt:"【主體】一位虛構的人物（請用年齡層、氣質、職業等泛稱描述，例如三十多歲、親切的上班族），五官為原創設計\n【風格】寫實或插畫風格皆可，光線柔和，表情自然\n【構圖】半身構圖，人物置中偏左，背景簡潔\n【特徵】髮型、膚色與五官比例都使用一般性描述，不指定任何特定人物的特徵\n【排除】不要與任何真人、明星或公眾人物相似，不要寫入任何人名或「長得像某某」，不含文字與商標",next:"這張圖是用在廣告、商品，還是個人使用？告訴我用途，我再調整建議。"},
  gen:{reply:"AI 生成圖片能不能商用，要看它是否與既有作品過度近似，以及有沒有用到他人的商標或肖像。可以先確認是否指名了品牌、角色或真人，再用以圖搜圖比對來源。",prompt:"【主體】請描述你想要的主題與場景（例如：清晨的咖啡店窗邊，桌上有一杯拿鐵與一本書），內容為原創構想\n【風格】指定一種通用的畫風（例如水彩、扁平插畫或簡約攝影風），不要指名特定藝術家或作品\n【構圖】清楚的前景與背景，主體明確，保留留白\n【色彩】自訂配色，例如暖米色、森林綠與淺灰，不使用特定品牌的標準色\n【排除】不要出現品牌名稱、Logo、現有角色、真人面孔與文字",next:"你想用這張圖做什麼？也可以直接上傳圖片，我幫你檢測。"}
 };
-function scripted(t){return R[/logo|商標|標誌|品牌/i.test(t)?"logo":/臉|人像|肖像|頭像|真人|明星/.test(t)?"face":/角色|卡通|動漫|漫畫|迪士尼|鬼滅|咒術/.test(t)?"char":"gen"]}
+var pend=null,auto=false;
+var NOTE="（以下是判斷方向的說明，不是特定判決；實際判決請至司法院法學資料檢索系統查詢。）";
+var A={
+logo:{c:"AI 生成的 Logo 如果與既有註冊商標的圖形或文字相同、近似，且用在相同或類似的商品或服務，可能讓消費者混淆品牌來源，風險集中在商標權。",
+ l:["商標法第 68 條：未經商標權人同意，為行銷目的使用相同或近似的商標，可能構成侵害商標權","公平交易法第 22 條：使用他人著名的商品或服務表徵而造成混淆，可能違法","著作權法第 22 條：Logo 圖形若具創作性，擅自重製可能侵害著作財產權"],
+ j:"實務上通常會檢視商標圖樣是否近似、商品或服務是否相同或類似，以及消費者是否可能混淆。"+NOTE,
+ r:"你的 Logo 能不能用，關鍵在「是否近似」與「是否用在相同或類似的商品服務」，與上述判斷方向直接相關。",
+ f:"法條是判斷的基本依據；判決多半依個案事實而定，只能參考，不能直接套用到你的案子。",
+ a:"先到經濟部智慧財產局的商標檢索系統查詢近似圖樣，再決定是否使用，並避免把 AI 生成圖直接當成品牌的核心標誌。",
+ n:"你的 Logo 準備用在什麼商品或服務？也可以套用上面的修改提示，重新生成後上傳再檢測。"},
+char:{c:"角色造型屬於著作權保護的表達。AI 生成圖與既有角色在具體表達上高度相似時，可能涉及重製或改作，商業使用的風險更高。",
+ l:["著作權法第 22 條：重製權，擅自重製受保護的角色圖像可能侵權","著作權法第 28 條：改作權，擅自改作或衍生創作也可能侵權","著作權法第 88 條：侵害著作財產權的損害賠償責任","著作權法第 91 條：擅自重製的刑事責任"],
+ j:"實務上常以「是否接觸過原作」與「是否實質近似」來判斷，並看用途是否為商業使用。"+NOTE,
+ r:"你的圖片是否像某個既有角色，正是「實質近似」的核心，檢測結果裡的重合位置可以作為判斷的參考。",
+ f:"法條與判斷標準有參考價值，但是否構成實質近似仍要看具體畫面，最終需由法院或專業律師判斷。",
+ a:"不要把與既有角色相似的圖片用在廣告、商品或品牌識別，改用原創角色，需要使用時再向權利人洽談授權。",
+ n:"這張圖打算用在哪裡？套用修改提示重新生成後，上傳修改後的圖片再檢測一次。"},
+face:{c:"臉孔像真人時要留意肖像權。把像某位真人的圖片用在廣告或商品上，可能讓人誤以為對方代言或授權，風險比一般插圖高。",
+ l:["民法第 195 條：侵害肖像等人格法益，對方可請求賠償與慰撫金","個人資料保護法：未經同意蒐集、處理或利用個人資料可能違法，臉部影像可能屬於個人資料","著作權法第 22 條：若直接使用他人拍攝的照片，也可能侵害攝影著作"],
+ j:"實務上多半審酌是否能辨識為特定的人、是否用於商業目的，以及是否造成對方人格權受損。"+NOTE,
+ r:"你的圖片能不能被辨識為特定的人，以及是否用在商業用途，是與上述判斷方向最相關的兩點。",
+ f:"法條可以作為基本依據；是否構成侵害仍要看具體情況，判決只能作為參考。",
+ a:"改用虛構、原創的人物，避免指定任何真人的特徵，商業使用前也建議先檢測一次。",
+ n:"這張圖是用在廣告、商品，還是個人使用？告訴我用途，也可以上傳修改後的圖片再檢測。"},
+gen:{c:"AI 生成圖片能不能商用，要看是否與既有作品過度近似，以及有沒有用到他人的商標或肖像。另外依智慧財產局的見解，缺乏人類創作性的純 AI 生成內容，通常不受著作權保護。",
+ l:["著作權法第 3 條：重製、改作等利用行為的定義","著作權法第 22 條、第 28 條：重製權與改作權","商標法第 68 條：使用他人商標可能侵害商標權"],
+ j:"實務上多半從「是否近似」「是否商業使用」「是否造成混淆」來判斷。"+NOTE,
+ r:"你的圖片是否指名了品牌、角色或真人，以及用途是否商業，會決定上述依據適用的程度。",
+ f:"法條有參考價值，但每個案子的事實不同，結論需要專業律師依個案判斷。",
+ a:"先確認提示詞沒有指名品牌、角色或真人，再用以圖搜圖比對來源，確認沒有重合再商用。",
+ n:"你想用這張圖做什麼？也可以套用修改提示重新生成，再上傳檢測。"}};
+function cat(t,o){
+ if(o&&o.hot.length&&o.hot[0].ip)return o.hot[0].k==="商標圖樣"?"logo":"char";
+ return /logo|商標|標誌|品牌/i.test(t)?"logo":/臉|人像|肖像|頭像|真人|明星/.test(t)?"face":/角色|卡通|動漫|漫畫|迪士尼|鬼滅|咒術/.test(t)?"char":"gen";
+}
+function scripted(t,o){var k=cat(t,o),a=A[k];return{case:a.c,laws:a.l,cases:a.j,rel:a.r,ref:a.f,advice:a.a,prompt:R[k].prompt,next:a.n}}
 function chatAsk(p){
  if(!window.claude||!window.claude.use)return Promise.reject(0);
  return window.claude.use("sample").then(function(sm){if(!sm)throw 0;return sm(p,{modelTier:"quick"})}).then(function(o){
   var m=String(o.text).match(/\{[\s\S]*\}/);if(!m)throw 0;var r=JSON.parse(m[0]);
-  if(!r.reply||!r.prompt)throw 0;return{reply:String(r.reply),prompt:String(r.prompt),next:String(r.next||"")};
+  if(!r.prompt||!r.advice)throw 0;
+  return{case:String(r.case||""),laws:[].concat(r.laws||[]).map(String),cases:String(r.cases||""),rel:String(r.rel||""),ref:String(r.ref||""),advice:String(r.advice),prompt:String(r.prompt),next:String(r.next||"")};
  });
 }
-function answer(t){
- var p='你是「圖盾 PicShield」的 AI 著作權初步諮詢助理，使用繁體中文。使用者是用 AI 生成圖片或 Logo 的創作者，會描述自己的情況。請：1) 用 2 到 4 句說明可能涉及哪些問題（著作權、商標權、肖像權）與判斷重點，語氣友善，不要下法律結論，不要說「一定侵權」或「一定沒問題」；2) 在 prompt 欄位提供一段完整、可直接貼到 AI 繪圖工具的繁體中文修改 Prompt，至少 120 字，用 \n 分行，依序包含【主體】【風格】【構圖】【色彩】【排除】五個項目，每個項目都要具體；需要使用者自己填寫的地方用括號標示；整段內容不得指名任何品牌、角色或真人，並要幫使用者避開前述風險；3) 在 next 欄位用一個問題引導使用者進行下一步，例如補充細節，或上傳修改後的圖片再檢測一次。只回傳 JSON，不要其他文字：{"reply":"...","prompt":"...","next":"..."}。以下是對話紀錄，最後一則是使用者最新的訊息：\n'
-  +cur.hist.slice(-8).map(function(h){return h.r+"："+h.t}).join("\n");
- var fb=function(){return scripted(t)};
+function answer(t,o){
+ var ds=o?"圖片檢測結果："+D.V[D.lv(o.sim)]+"，最高相似度 "+o.sim+"%"+(o.hot.length?"，重合項目："+o.hot.map(function(x){return D.FEAT[x.f]+"與"+x.s.replace("（示範）","")}).join("、"):"，沒有明顯重合處"):"使用者尚未上傳圖片";
+ var p='你是「圖盾 PicShield」的 AI 著作權初步諮詢助理，使用繁體中文，語氣友善。使用者是用 AI 生成圖片的創作者。請根據案件描述與圖片檢測結果回傳 JSON，欄位如下：\ncase：案例分析，2 到 3 句。\nlaws：相關法律條文，字串陣列，每項格式為「法規名稱第 X 條：重點」，只列你確定的條文，例如著作權法、商標法、民法第 195 條。\ncases：相關判例，說明法院實務常見的判斷方向；除非你非常確定，否則不要寫判決字號，絕對不得編造案件，並提醒使用者到司法院法學資料檢索系統查證。\nrel：判例關聯性分析，說明與使用者情況的關聯。\nref：法律依據與參考價值，說明這些依據的參考程度與限制。\nadvice：綜合建議，2 到 3 句。\nprompt：繁體中文的修改 Prompt，至少 120 字，用 \\n 分行，依序包含【主體】【風格】【構圖】【色彩】【排除】五個項目；需要使用者自己填寫的地方用括號標示；不得指名任何品牌、角色或真人。\nnext：用一個問題引導下一步，例如請使用者上傳修改後的圖片再檢測。\n不要下法律結論，不要說「一定侵權」或「一定沒問題」。只回傳 JSON，不要其他文字。\n\n'
+  +ds+'\n案件描述：'+(t||"（使用者沒有填寫）")+'\n先前對話：\n'+cur.hist.slice(-6).map(function(h){return h.r+"："+h.t}).join("\n");
+ var fb=function(){return scripted(t,o)};
  var cap=new Promise(function(ok){setTimeout(function(){ok(fb())},30000)});
  return Promise.race([chatAsk(p).catch(fb),cap]);
 }
-function ansHtml(r,n){
- return '<p class="pre">'+E(r.reply)+'</p><div class="pbox"><b>AI 修改提示</b><div class="pr">'+E(r.prompt)+'</div><div class="prow"><button type="button" class="cp" data-act="copy">複製AI修改提示</button>'
-  +(n>=3?'<span class="nudge">問題還是無法排除嗎？是否為您<button type="button" class="out" data-act="law">媒合律師</button></span>':'')+'</div></div>'
-  +(r.next?'<p class="nx">'+E(r.next)+'</p>':'')+chips([{l:"上傳修改後的圖片再檢測",a:"up"},{l:"補充更多情況",a:"more"}]);
+function delay(ms){return new Promise(function(ok){setTimeout(ok,ms)})}
+function li(a){return a.map(function(x){return "<li>"+E(x)+"</li>"}).join("")}
+function reply(o,r,free){
+ var h='<div class="rb"><h4>風險燈號</h4>';
+ if(o){
+  var l=D.lv(o.sim);
+  h+='<div class="rhead"><div class="lights" aria-hidden="true"><i class="g'+(l=="g"?" on":"")+'"></i><i class="y'+(l=="y"?" on":"")+'"></i><i class="r'+(l=="r"?" on":"")+'"></i></div><p class="verdict">'+D.V[l]+'</p><span>最高相似度 '+o.sim+'%</span></div>';
+  h+=o.hot.length?'<ol class="iss" style="margin-top:10px">'+o.hot.map(function(x,i){return '<li style="grid-template-columns:1fr"><div><b>'+(i+1)+'｜'+D.FEAT[x.f]+'重合：'+x.s+'</b><span class="pc">'+x.p+'%</span><p>'+x.n+'</p></div></li>'}).join("")+'</ol>':'<p>沒有發現需要標註的重合處。</p>';
+ }else h+='<p>尚未上傳圖片，無法顯示檢測燈號。上傳 AI 生成的圖片後，這裡會顯示風險燈號。</p>';
+ if(r)h+='<h5>案例分析</h5><p>'+E(r.case)+'</p><h5>相關法律條文</h5><ul>'+li(r.laws)+'</ul><h5>相關判例</h5><p>'+E(r.cases)+'</p><h5>判例關聯性分析</h5><p>'+E(r.rel)+'</p><h5>法律依據與參考價值</h5><p>'+E(r.ref)+'</p>';
+ h+='</div>';
+ var pr=r?r.prompt:(o&&!free?D.fix(D.lv(o.sim),o.hot).pr:"");
+ h+='<div class="rb"><h4>AI 修改提示</h4>';
+ if(free)h+='<p>免費版不提供 AI 修改提示，升級輕量級即可取得，並可一鍵複製。</p>'+chips([{l:"升級訂閱",a:"upgrade"}]);
+ else if(!pr)h+='<p>上傳圖片或描述案件後，這裡會提供可直接使用的修改提示。</p>';
+ else h+='<div class="pr">'+E(pr)+'</div><div class="prow"><button type="button" class="cp" data-act="copy">複製AI修改提示</button></div>';
+ h+='</div><div class="rb"><h4>下一步</h4>';
+ if(r)h+='<h5>綜合建議</h5><p>'+E(r.advice)+'</p>';
+ h+='<p class="nx">'+(r&&r.next?E(r.next):free?"升級訂閱即可使用 AI 法律諮詢，或上傳修改後的圖片再檢測。":"請上傳 AI 生成的圖片，並盡量詳細描述案件，我會依內容分析。")+'</p>';
+ h+='<div class="nbtns"><button type="button" class="abtn" data-act="up">上傳修改後圖片再檢測</button>';
+ if(cur.ups>=3)h+='<span class="ask">問題無法解決嗎？</span><button type="button" class="abtn lm" data-act="law">媒合真人律師</button>';
+ return h+'</div></div>';
 }
-function send(t){
- t=String(t||"").trim();if(!t||busy)return;
- addMsg("me","<p class='pre'>"+E(t)+"</p>");inp.value="";grow();
- if(cur.t==="新對話"){cur.t=t.slice(0,16);renderList()}
- if(S.tier==="free"){addMsg("ai","<p>免費版沒有 AI 法律諮詢對話。升級輕量級（NT$99／月）即可使用，每次回覆都附上可一鍵複製的 AI 修改提示。</p>"+chips([{l:"查看升級方案",a:"upgrade"},{l:"上傳圖片檢測",a:"up"}]));save();return}
- busy=true;var ty=addMsg("ai","<p>AI 思考中…</p>"),n=++cur.turns;
- cur.hist.push({r:"使用者",t:t});
- answer(t).then(function(r){cur.hist.push({r:"助理",t:r.reply});ty.remove();addMsg("ai",ansHtml(r,n));busy=false;save()});
-}
-function detect(f){
- if(!f||!/^image\//.test(f.type)||busy)return;
- if(S.quota<=0){S.openUp();return}
- var rd=new FileReader();
- rd.onload=function(){
-  var src=rd.result,h=0,k=f.name+f.size;for(var i=0;i<k.length;i++){h=(h*31+k.charCodeAt(i))%997}
-  if(S.quota!==Infinity)S.quota--;paint();
-  busy=true;
-  addMsg("me",'<img class="th" alt="已上傳的圖片" src="'+src+'"><p>請幫我檢測這張圖片。</p>');
-  var ld=addMsg("ai",'<div class="ldg"><span>'+D.ICO.ex+'</span><span>'+D.ICO.se+'</span><p>② 特徵萃取、③ 跨域以圖搜圖中…</p></div>');
-  Promise.all([D.recognize(f,src,h),new Promise(function(ok){setTimeout(ok,2800)})]).then(function(a){
-   var o=a[0],l=D.lv(o.sim),fx=D.fix(l,o.hot),free=S.tier==="free";
-   var html='<div class="rhead"><div class="lights" aria-hidden="true"><i class="g'+(l=="g"?" on":"")+'"></i><i class="y'+(l=="y"?" on":"")+'"></i><i class="r'+(l=="r"?" on":"")+'"></i></div><p class="verdict">'+D.V[l]+'</p><span>最高相似度 '+o.sim+'%</span></div>';
-   html+=o.hot.length?'<ol class="iss" style="margin-top:10px">'+o.hot.map(function(x,i){return '<li style="grid-template-columns:1fr"><div><b>'+(i+1)+'｜'+D.FEAT[x.f]+'重合：'+x.s+'</b><span class="pc">'+x.p+'%</span><p>'+x.n+'</p></div></li>'}).join("")+'</ol>':'<p>沒有發現需要標註的重合處，可以進入商業使用流程。</p>';
-   if(fx.pr&&!free)html+='<div class="pbox"><b>AI 修改提示</b><div class="pr">'+E(fx.pr)+'</div><div class="prow"><button type="button" class="cp" data-act="copy">複製AI修改提示</button></div></div>';
-   html+='<p class="nx">'+(l==="g"?"想再檢測別張圖，或描述你的使用情境讓我協助評估嗎？":"改完 Prompt 重新生成後，要不要再檢測一次？")+'</p>';
-   html+=chips(free?[{l:"升級取得 AI 修改提示與對話",a:"upgrade"},{l:"上傳另一張圖片",a:"up"}]:[{l:"上傳修改後的圖片再檢測",a:"up"},{l:"補充更多情況",a:"more"}]);
-   ld.remove();addMsg("ai",html);busy=false;save();
-  });
- };
- rd.readAsDataURL(f);
+function clearPend(){pend=null;$("a-prev").hidden=true;$("a-prev").innerHTML=""}
+function turn(){
+ var t=inp.value.trim(),p=pend,free=S.tier==="free";
+ if(busy||(!t&&!p))return;
+ if(p&&S.quota<=0){S.openUp();return}
+ busy=true;auto=false;
+ addMsg("me",(p?'<img class="th" alt="已上傳的圖片" src="'+p.src+'">':"")+"<p class='pre'>"+(t?E(t):"請幫我檢測這張圖片。")+"</p>");
+ inp.value="";grow();clearPend();
+ if(cur.t==="新對話"){cur.t=(t||"圖片檢測").slice(0,16);renderList()}
+ var ld=addMsg("ai",p?'<div class="ldg"><span>'+D.ICO.ex+'</span><span>'+D.ICO.se+'</span><p>② 特徵萃取、③ 跨域以圖搜圖中…</p></div>':"<p>AI 思考中…</p>"),job;
+ if(p){
+  if(S.quota!==Infinity)S.quota--;paint();cur.ups++;
+  var h=0,k=p.f.name+p.f.size;for(var i=0;i<k.length;i++){h=(h*31+k.charCodeAt(i))%997}
+  job=Promise.all([D.recognize(p.f,p.src,h),delay(2800)]).then(function(a){return a[0]});
+ }else job=Promise.resolve(null);
+ job.then(function(o){
+  if(free)return{o:o,r:null};
+  cur.hist.push({r:"使用者",t:t||"（上傳圖片）"});
+  return answer(t,o).then(function(r){cur.hist.push({r:"助理",t:r.advice});return{o:o,r:r}});
+ }).then(function(x){ld.remove();addMsg("ai multi",reply(x.o,x.r,free));busy=false;save()});
 }
 function copy(b){
- var t=b.closest(".pbox").querySelector(".pr").textContent,ok=function(m){b.textContent=m;setTimeout(function(){b.textContent="複製AI修改提示"},1800)};
+ var t=b.closest(".rb").querySelector(".pr").textContent,ok=function(m){b.textContent=m;setTimeout(function(){b.textContent="複製AI修改提示"},1800)};
  try{navigator.clipboard.writeText(t).then(function(){ok("已複製")},function(){ok("請手動選取複製")})}catch(e){ok("請手動選取複製")}
 }
 var lw=$("lwm");
-function openLaw(){$("lw-n").value=S.user?S.user.name:"";$("lw-m").textContent="";lw.hidden=false;$("lw-e").focus()}
 $("lwm-x").addEventListener("click",function(){lw.hidden=true});
 lw.addEventListener("click",function(e){if(e.target===lw)lw.hidden=true});
-$("lwm-f").addEventListener("submit",function(e){
- e.preventDefault();var v=$("lw-e").value.trim();
- $("lw-m").textContent=EM.test(v)?"已收到預約，我們會寄信給 "+v+"。（示範，未實際送出）":"請輸入正確的 Email";
+var cal={y:0,m:0},pick={d:null,t:""},WK="日一二三四五六";
+var LT=["預約真人律師諮詢","預約真人律師諮詢","預約真人律師諮詢","預約完成"];
+var LP=["請先選擇日期（僅開放週一至週五）。","請選擇時段，每次 30 分鐘，上午 9:00 至下午 6:00。","請填寫個人資料。",""];
+function fmt(d){return d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate()+"（週"+WK[d.getDay()]+"）"}
+function tm(m){return ("0"+Math.floor(m/60)).slice(-2)+":"+("0"+m%60).slice(-2)}
+function minDay(){var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+1);return d}
+function maxDay(){var d=minDay();d.setDate(d.getDate()+59);return d}
+function go(n){
+ ["lw-1","lw-2","lwm-f","lw-4"].forEach(function(id,i){$(id).hidden=i!==n-1});
+ $("lwm-t").textContent=LT[n-1];$("lw-p").textContent=LP[n-1];$("lw-st").hidden=n===4;
+ $("lw-st").querySelectorAll("li").forEach(function(li,i){li.className=i<n?"on":""});
+}
+function drawCal(){
+ var first=new Date(cal.y,cal.m,1),mn=minDay(),mx=maxDay(),h="",dim=new Date(cal.y,cal.m+1,0).getDate();
+ $("lw-mt").textContent=cal.y+" 年 "+(cal.m+1)+" 月";
+ for(var i=0;i<first.getDay();i++)h+="<span></span>";
+ for(var n=1;n<=dim;n++){
+  var d=new Date(cal.y,cal.m,n),wk=d.getDay(),we=wk===0||wk===6,off=we||d<mn||d>mx,sel=pick.d&&pick.d.getTime()===d.getTime();
+  h+='<button type="button" class="day'+(sel?" on":"")+'" data-n="'+n+'"'+(off?" disabled":"")+' aria-label="'+(cal.m+1)+'月'+n+'日'+(we?"，週末不開放":"")+'">'+n+"</button>";
+ }
+ $("lw-cal").innerHTML=h;
+ $("lw-prev").disabled=cal.y*12+cal.m<=mn.getFullYear()*12+mn.getMonth();
+ $("lw-next").disabled=cal.y*12+cal.m>=mx.getFullYear()*12+mx.getMonth();
+}
+function drawSlots(){var h="";for(var m=540;m<1080;m+=30){var a=tm(m)+"–"+tm(m+30);h+='<button type="button" data-s="'+a+'">'+a+"</button>"}$("lw-s").innerHTML=h}
+function openLaw(){
+ var d=minDay();cal={y:d.getFullYear(),m:d.getMonth()};pick={d:null,t:""};
+ drawCal();drawSlots();go(1);
+ $("lw-n").value=S.user?S.user.name:"";$("lw-e").value="";$("lw-q").value="";$("lw-m").textContent="";
+ lw.hidden=false;var f=$("lw-cal").querySelector("button:not(:disabled)");if(f)f.focus();
+}
+function moveMonth(k){cal.m+=k;if(cal.m<0){cal.m=11;cal.y--}if(cal.m>11){cal.m=0;cal.y++}drawCal()}
+$("lw-prev").addEventListener("click",function(){moveMonth(-1)});
+$("lw-next").addEventListener("click",function(){moveMonth(1)});
+$("lw-cal").addEventListener("click",function(e){
+ var b=e.target.closest("button");if(!b||b.disabled)return;
+ pick.d=new Date(cal.y,cal.m,+b.dataset.n);pick.t="";
+ $("lw-d2").textContent="已選日期："+fmt(pick.d);go(2);$("lw-s").querySelector("button").focus();
 });
+$("lw-s").addEventListener("click",function(e){
+ var b=e.target.closest("button");if(!b)return;
+ pick.t=b.dataset.s;$("lw-sum").textContent="預約時間："+fmt(pick.d)+" "+pick.t;go(3);$("lw-n").focus();
+});
+lw.addEventListener("click",function(e){var b=e.target.closest("[data-back]");if(b){go(+b.dataset.back);if(b.dataset.back==="1")drawCal()}});
+$("lw-done").addEventListener("click",function(){lw.hidden=true});
+$("lwm-f").addEventListener("submit",function(e){
+ e.preventDefault();
+ var n=$("lw-n").value.trim(),v=$("lw-e").value.trim(),q=$("lw-q").value.trim(),m=$("lw-m");
+ if(!n){m.textContent="請輸入姓名";$("lw-n").focus();return}
+ if(!EM.test(v)){m.textContent="請輸入正確的 Email";$("lw-e").focus();return}
+ if(!q){m.textContent="請簡述你的問題";$("lw-q").focus();return}
+ $("lw-ok1").textContent="已預約："+fmt(pick.d)+" "+pick.t;
+ $("lw-ok2").textContent=n+" 您好，問題類型為「"+$("lw-t").value+"」。確認信會寄到 "+v+"，我們會依你填寫的資料安排合作的智財事務所。（示範，未實際送出）";
+ go(4);
+});
+
+
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!lw.hidden)lw.hidden=true});
 function grow(){inp.style.height="auto";inp.style.height=Math.min(120,inp.scrollHeight)+"px"}
 inp.addEventListener("input",grow);
-inp.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();send(inp.value)}});
-$("a-send").addEventListener("click",function(){send(inp.value)});
+inp.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();turn()}});
+$("a-send").addEventListener("click",turn);
 $("a-clip").addEventListener("click",function(){$("a-file").click()});
-$("a-file").addEventListener("change",function(){var f=this.files[0];this.value="";detect(f)});
+$("a-file").addEventListener("change",function(){
+ var f=this.files[0];this.value="";if(!f||!/^image\//.test(f.type))return;
+ var rd=new FileReader();
+ rd.onload=function(){pend={f:f,src:rd.result};var pv=$("a-prev");pv.hidden=false;pv.innerHTML='<img alt="" src="'+rd.result+'"><span>'+E(f.name)+'（尚未送出，請補充案件描述後按「送出」）</span><button type="button" class="out" id="a-rm" aria-label="移除圖片">×</button>';if(auto)turn();else inp.focus()};
+ rd.readAsDataURL(f);
+});
+$("a-prev").addEventListener("click",function(e){if(e.target.id==="a-rm")clearPend()});
 $("a-new").addEventListener("click",function(){if(!busy)newConv()});
 $("a-up").addEventListener("click",function(){S.openUp()});
 $("a-out").addEventListener("click",function(){S.user=null;S.tier="free";S.quota=0;S.reset();paint();location.hash="#about"});
 $("a-list").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||busy)return;save();cur=convs[+b.dataset.i];msgs.innerHTML=cur.html;renderList()});
 msgs.addEventListener("click",function(e){
  var b=e.target.closest("button");if(!b)return;var a=b.dataset.act;
- if(a==="say")send(b.dataset.t);else if(a==="up")$("a-file").click();else if(a==="more")inp.focus();
+ if(a==="up"){auto=false;$("a-file").click()}
  else if(a==="upgrade")S.openUp();else if(a==="law")openLaw();else if(a==="copy")copy(b);
 });
 function initApp(){if(!ready){ready=true;newConv()}S.appPaint()}
